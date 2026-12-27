@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Autopilot Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#10131d;color:white}
+header{background:#20263a;padding:18px;text-align:center}
+h1{margin:0;color:#ff4545;font-size:24px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#191e2c}
+nav button{background:#303950;color:white;border:0;padding:12px;margin:4px;border-radius:8px}
+main{padding:16px;max-width:850px;margin:auto}
+.card{background:#20263a;padding:18px;margin:14px 0;border-radius:12px}
+button.action{background:#ff4545;color:white;border:0;padding:12px 16px;border-radius:8px;margin-top:10px}
+input,textarea{width:100%;padding:12px;margin-top:8px;border-radius:7px;border:0}
+textarea{min-height:90px}
+.result{background:#111827;padding:12px;border-radius:8px;margin-top:12px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header>
+<h1>▶ YouTube Autopilot Studio</h1>
+<p>Your YouTube Creator Dashboard</p>
+</header>
+
+<nav>
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('trends')">Trend Finder</button>
+<button onclick="show('ideas')">Video Ideas</button>
+<button onclick="show('seo')">Title & SEO</button>
+<button onclick="show('studio')">Video Studio</button>
+</nav>
+
+<main>
+<section id="dashboard">
+<div class="card">
+<h2>Welcome Creator!</h2>
+<p>Apne YouTube channel ke liye ideas, titles aur video plans banao.</p>
+</div>
+<div class="card">
+<h3>Quick Start</h3>
+<button class="action" onclick="show('ideas')">Generate Video Ideas</button>
+<button class="action" onclick="show('seo')">Create SEO Title</button>
+</div>
+</section>
+
+<section id="trends" hidden>
+<div class="card">
+<h2>Trend Finder</h2>
+<p>YouTube par trending topics search karo.</p>
+<input id="trend" placeholder="Topic likho, jaise gaming">
+<button class="action" onclick="searchTrend()">Search YouTube</button>
+<button class="action" onclick="googleTrend()">Google Trends</button>
+</div>
+</section>
+
+<section id="ideas" hidden>
+<div class="card">
+<h2>Video Ideas Generator</h2>
+<input id="topic" placeholder="Apna channel topic likho">
+<button class="action" onclick="makeIdeas()">Generate Ideas</button>
+<div id="ideasResult" class="result"></div>
+</div>
+</section>
+
+<section id="seo" hidden>
+<div class="card">
+<h2>Title & SEO Helper</h2>
+<input id="videoTopic" placeholder="Video ka topic likho">
+<button class="action" onclick="makeSEO()">Generate SEO</button>
+<div id="seoResult" class="result"></div>
+</div>
+</section>
+
+<section id="studio" hidden>
+<div class="card">
+<h2>Video Studio</h2>
+<input id="studioTopic" placeholder="Video topic">
+<button class="action" onclick="makePlan()">Create Video Plan</button>
+<div id="planResult" class="result"></div>
+</div>
+</section>
+</main>
+
+<script>
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.hidden=true);
+document.getElementById(id).hidden=false;
+}
+function searchTrend(){
+let t=document.getElementById("trend").value.trim();
+if(!t)return alert("Topic likho");
+window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(t)," _blank");
+}
+function googleTrend(){
+let t=document.getElementById("trend").value.trim();
+window.open("https://trends.google.com/trends/explore?q="+encodeURIComponent(t),"_blank");
+}
+function makeIdeas(){
+let t=document.getElementById("topic").value.trim();
+if(!t)return alert("Topic likho");
+document.getElementById("ideasResult").textContent=
+"1. "+t+" ke 5 interesting facts\n"+
+"2. "+t+" beginners guide\n"+
+"3. "+t+" ki 7 mistakes\n"+
+"4. "+t+" vs popular alternatives\n"+
+"5. "+t+" ka complete tutorial";
+}
+function makeSEO(){
+let t=document.getElementById("videoTopic").value.trim();
+if(!t)return alert("Video topic likho");
+document.getElementById("seoResult").textContent=
+"TITLE IDEAS:\n"+
+"1. "+t+" - Complete Guide\n"+
+"2. "+t+" ke 5 Amazing Tips\n"+
+"3. "+t+" Explained in Simple Way\n\n"+
+"DESCRIPTION:\nAaj ki video mein hum "+t+" ke baare mein jaanenge. Video pasand aaye to like aur subscribe karein.\n\n"+
+"HASHTAGS:\n#"+t.replace(/\s+/g,"")+" #YouTube #Hindi";
+}
+function makePlan(){
+let t=document.getElementById("studioTopic").value.trim();
+if(!t)return alert("Video topic likho");
+document.getElementById("planResult").textContent=
+"VIDEO PLAN: "+t+"\n\n"+
+"1. INTRO: Audience ko welcome karo.\n"+
+"2. TOPIC: "+t+" ka introduction do.\n"+
+"3. MAIN CONTENT: 3-5 important points samjhao.\n"+
+"4. EXAMPLE: Ek useful example dikhao.\n"+
+"5. OUTRO: Like, share aur subscribe bolkar video end karo.";
+}
+</script>
+</body>
+</html>
